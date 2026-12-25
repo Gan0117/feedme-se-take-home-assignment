@@ -2,7 +2,7 @@
 
 Automated cooking bot order controller built with **React + TypeScript (strict mode) + Vite + Tailwind CSS v4 + Vitest** for the FeedMe Software Engineer Take-Home Assignment (Frontend track).
 
-- **Live URL**: `TBD — candidate to deploy to Vercel and paste URL`
+- **Live URL**: https://feedme-se-take-home-assignment-xi.vercel.app/auth
 - **SPA Hosting Config**: `vercel.json` includes the catch-all rewrite to `/index.html`.
 - **Track Isolation**: `scripts/` (including `scripts/result.txt`) and `.github/workflows/backend-verify-result.yaml` are untouched.
 
@@ -122,6 +122,6 @@ Complete these human verification steps before final submission:
 - [ ] Perform your own interactive manual walkthrough (Scenarios 1–6 above) in your desktop browser and mobile viewport.
 - [ ] Test live dual-tab sync (Customer tab + Manager tab) including order creation, live `10.0s` countdowns, completion, and `Reset Demo`.
 - [ ] Verify keyboard navigation (`Tab`, `Enter`, `Escape`) on dialogs, buttons, filters, and forms.
-- [ ] Deploy the repository to **Vercel** (auto-detected Vite build; `vercel.json` handles SPA routing) and paste the live URL at the top of this file.
+- [x] Deploy the repository to **Vercel** (auto-detected Vite build; `vercel.json` handles SPA routing) and paste the live URL at the top of this file.
 - [ ] Smoke-test the live public URL end-to-end (including direct deep-link refresh on `/manager/bots` and `/manager/orders`).
 - [ ] Confirm `scripts/result.txt` and `.github/workflows/backend-verify-result.yaml` remain untouched before opening/updating the PR.
