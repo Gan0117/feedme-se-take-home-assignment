@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand Colors */
+  --color-brand-gold: #FFBC0D;
+  --color-brand-gold-hover: #E5A800;
+  --color-brand-gold-accent: #B45309;
+  --color-brand-gold-soft: #FCE08B;
+  --color-brand-red: #DB0007;
+  --color-brand-red-hover: #B80006;
+
+  /* Surfaces & Borders */
+  --color-surface-canvas: #FFFFFF;
+  --color-surface-warm: #FFF8E1;
+  --color-surface-muted: #F8F8F8;
+  --color-border-subtle: #E5E7EB;
+  --color-border-strong: #292929;
+
+  /* Ink */
+  --color-ink-primary: #292929;
+  --color-ink-secondary: #595959;
+
+  /* Semantic Status Tokens */
+  --color-status-queued-bg: #FFF8E1;
+  --color-status-queued-ink: #92400E;
+  --color-status-queued-border: #B45309;
+
+  --color-status-cooking-bg: #FFF3E0;
+  --color-status-cooking-ink: #C2410C;
+  --color-status-cooking-border: #EA580C;
+
+  --color-status-complete-bg: #ECFDF5;
+  --color-status-complete-ink: #047857;
+  --color-status-complete-border: #059669;
+
+  --color-status-cancelled-bg: #FEF2F2;
+  --color-status-cancelled-ink: #B91C1C;
+  --color-status-cancelled-border: #DB0007;
+
+  /* Customer Tier Tokens */
+  --color-tier-normal-bg: #F3F4F6;
+  --color-tier-normal-ink: #374151;
+  --color-tier-normal-border: #9CA3AF;
+
+  /* Custom Food SVG Illustration Palette */
+  --color-food-bun: #E59F49;
+  --color-food-bun-light: #F3C47D;
+  --color-food-patty: #6D3B22;
+  --color-food-lettuce: #3B8E4A;
+  --color-food-crust: #D9822B;
+  --color-food-cream: #FFF3D1;
+  --color-food-coffee: #5B341E;
+  --color-food-tea: #C46F1A;
+  --color-food-cola: #3F1D18;
+  --color-food-citrus: #F28C18;
+  --color-food-cup: #E5E7EB;
+  --color-food-slate: #94A3B8;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface-canvas);
+    color: var(--color-ink-primary);
+  }
+}
+
+@layer utilities {
+  .kitchen-dot-grid {
+    background-image: radial-gradient(rgba(41, 41, 41, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .card-elevated {
+    box-shadow: 0 1px 2px rgba(41, 41, 41, 0.04), 0 4px 12px rgba(41, 41, 41, 0.03);
+    transition: box-shadow 180ms ease-out, border-color 180ms ease-out, transform 180ms ease-out;
+  }
+
+  .card-elevated-hover:hover {
+    box-shadow: 0 2px 6px rgba(41, 41, 41, 0.06), 0 10px 24px rgba(41, 41, 41, 0.05);
+  }
+
+  .progress-fill-smooth {
+    transition: width 120ms linear;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Decorative 2D Cooking Bot Animations */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-7px);
+    opacity: 0;
+  }
+}
+
+@keyframes arm-cook {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes bot-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.bot-steam-1 {
+  animation: steam-rise 1.8s ease-in-out infinite;
+}
+
+.bot-steam-2 {
+  animation: steam-rise 1.8s ease-in-out 0.6s infinite;
+}
+
+.bot-steam-3 {
+  animation: steam-rise 1.8s ease-in-out 1.2s infinite;
+}
+
+.bot-arm {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: arm-cook 1.2s ease-in-out infinite;
+}
+
+.bot-body-active {
+  animation: bot-bob 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bot-steam-1,
+  .bot-steam-2,
+  .bot-steam-3,
+  .bot-arm,
+  .bot-body-active {
+    animation: none !important;
+  }
+
+  .progress-fill-smooth {
+    transition: none !important;
+  }
+}
